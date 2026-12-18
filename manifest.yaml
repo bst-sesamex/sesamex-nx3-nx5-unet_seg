@@ -1,0 +1,46 @@
+schema_version: 1
+name: sesamex-nx3-nx5-unet_seg
+display_name: UNet Semantic Segmentation
+version: 1.1.0
+license: MIT
+task: semantic-segmentation
+description: UNet (ESPNet-v2 backbone) semantic segmentation models deployed on Black
+  Sesame NX-3000 (A1000) and NX-5000 (C1200).
+platforms:
+- id: a1000
+  board: NX-3000
+  chip: A1000
+- id: c1200
+  board: NX-5000
+  chip: C1200
+compatibility:
+  runtime: libbsnnrt 0.13.x
+  python_bindings: pybsnn 0.2.0+0.13.0
+conversion:
+  readme: conversion/README.md
+  configs:
+    a1000:
+    - conversion/configs/a1000/unet_seg_a1000_1024x512_rgb.yaml
+    - conversion/configs/a1000/unet_seg_a1000_512x512_rgb.yaml
+    c1200:
+    - conversion/configs/c1200/unet_seg_c1200_1024x512_rgb.yaml
+    - conversion/configs/c1200/unet_seg_c1200_512x512_rgb.yaml
+models:
+  a1000:
+  - model/a1000/unet_512x1024-a1000
+  - model/a1000/unet_512x512-a1000
+  c1200:
+  - model/c1200/unet_512x1024-c1200
+  - model/c1200/unet_512x512-c1200
+runtime:
+  python:
+    dir: runtime/python
+    demos:
+    - runtime/python/pybsnn_demo.py
+  cpp:
+    dir: runtime/cpp
+    build_script: runtime/cpp/build.sh
+    run_script: runtime/cpp/run_demo.sh
+evaluator:
+  readme: evaluator/README.md
+test_data: test_data
