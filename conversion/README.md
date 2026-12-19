@@ -36,10 +36,10 @@ bstnnx_run --config configs/c1200/unet_seg_c1200_512x512_rgb.yaml
 
 ## Variant examples
 
-- `unet_512x512` (C1200): [configs/c1200/unet_seg_c1200_512x512_rgb.yaml](./configs/c1200/unet_seg_c1200_512x512_rgb.yaml)
-- `unet_512x1024` (C1200): [configs/c1200/unet_seg_c1200_1024x512_rgb.yaml](./configs/c1200/unet_seg_c1200_1024x512_rgb.yaml)
-- `unet_512x512` (A1000): [configs/a1000/unet_seg_a1000_512x512_rgb.yaml](./configs/a1000/unet_seg_a1000_512x512_rgb.yaml)
-- `unet_512x1024` (A1000): [configs/a1000/unet_seg_a1000_1024x512_rgb.yaml](./configs/a1000/unet_seg_a1000_1024x512_rgb.yaml)
+- `unet_512x512` (NX-5000-D016-M): [configs/c1200/unet_seg_c1200_512x512_rgb.yaml](./configs/c1200/unet_seg_c1200_512x512_rgb.yaml)
+- `unet_512x1024` (NX-5000-D016-M): [configs/c1200/unet_seg_c1200_1024x512_rgb.yaml](./configs/c1200/unet_seg_c1200_1024x512_rgb.yaml)
+- `unet_512x512` (NX-3000-D008-M): [configs/a1000/unet_seg_a1000_512x512_rgb.yaml](./configs/a1000/unet_seg_a1000_512x512_rgb.yaml)
+- `unet_512x1024` (NX-3000-D008-M): [configs/a1000/unet_seg_a1000_1024x512_rgb.yaml](./configs/a1000/unet_seg_a1000_1024x512_rgb.yaml)
 
 ## Output protocol
 

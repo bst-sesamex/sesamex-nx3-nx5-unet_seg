@@ -2,11 +2,11 @@ English | [简体中文](./README_cn.md)
 
 # Semantic Segmentation (UNet) Evaluation
 
-Performance & accuracy reference for semantic segmentation on Aura / Kalos.
+Performance & accuracy reference for semantic segmentation on NX-5000-D016-M / NX-3000-D008-M.
 
 ## 1. Prerequisites
 
-Use libbsnnrt 0.13.0 on Kalos (A1000) or Aura (C1200). The Python example requires Python 3, PyBSNN, NumPy and OpenCV.
+Use libbsnnrt 0.13.0 on NX-3000-D008-M or NX-5000-D016-M. The Python example requires Python 3, PyBSNN, NumPy and OpenCV.
 
 ## 2. Dataset
 
@@ -26,14 +26,14 @@ Run from the repository root. The example uses `test.png` under `test_data/` and
 
 | Board | System | Kernel | bstnpu driver |
 |---|---|---|---|
-| Kalos (A1000) | 2.1.0_20261117-001338_371859 | 5.10.59+2.0.0-rt52 | 0.1.5 |
-| Aura (C1200) | V2.1.1_20261210-224245_391612 | 6.1.64-rt17 | 0.2.3 |
+| NX-3000-D008-M | 2.1.0_20261117-001338_371859 | 5.10.59+2.0.0-rt52 | 0.1.5 |
+| NX-5000-D016-M | V2.1.1_20261210-224245_391612 | 6.1.64-rt17 | 0.2.3 |
 
 Each package runs with random inputs and batch size 1. After one warm-up, a monotonic clock on the board measures only `bsnn_run` and `bsnn_wait`. Input copies, explicit memory synchronization and CPU pre- and post-processing are excluded. Each of three rounds averages N calls. The reported latency is the median of the three round means. Equivalent FPS is 1000 divided by latency in milliseconds.
 
 An independent two-call probe sets N to 50 below 15 ms, 20 from 15 to under 80 ms, 8 from 80 to under 300 ms, or 3 at 300 ms and above. Single-package rates use unrounded latency. Split estimates add the reported millisecond values. A separate stability test runs for at least five seconds and counts calls by completion status. Numbered links lead to the reports. Timing does not verify accuracy.
 
-| Model | Packages | NX-3 A1000 (ms / equivalent FPS) | NX-5 C1200 (ms / equivalent FPS) |
+| Model | Packages | NX-3000-D008-M (ms / FPS) | NX-5000-D016-M (ms / FPS) |
 |---|---:|---:|---:|
 | `unet_512x1024` | 1 | 92.572 / 10.80 ([1](../benchmarks/a1000/unet_512x1024-a1000/performance.md)) | 53.554 / 18.67 ([1](../benchmarks/c1200/unet_512x1024-c1200/performance.md)) |
 | `unet_512x512` | 1 | 43.996 / 22.73 ([1](../benchmarks/a1000/unet_512x512-a1000/performance.md)) | 28.516 / 35.07 ([1](../benchmarks/c1200/unet_512x512-c1200/performance.md)) |
@@ -43,7 +43,7 @@ An independent two-call probe sets N to 50 below 15 ms, 20 from 15 to under 80 m
 Install g++ with C++17 support and the libbsnnrt and libbsrpc development files on the board. Start Bash at the repository root and select the target platform.
 
 ```bash
-CHIP=c1200  # Aura: c1200, Kalos: a1000
+CHIP=c1200  # NX-5000-D016-M: c1200, NX-3000-D008-M: a1000
 sh tools/bench/build.sh
 for pkg in model/"$CHIP"/*/; do
     [ -f "$pkg/weights.bin" ] || continue
@@ -54,7 +54,7 @@ done
 
 ## 5. Accuracy Benchmark
 
-Float ONNX vs Kalos A1000 Quant ONNX (`accuracy_level = 1`, calibrated on 50 COCO segmentation images from `val2017`):
+Float ONNX vs NX-3000-D008-M Quant ONNX (`accuracy_level = 1`, calibrated on 50 COCO segmentation images from `val2017`):
 
 | Model | Eval Set | Pixel Accuracy (Float vs Quant) | mIoU (Float vs Quant) | Logit Cosine Similarity | Stage 301 PSNR / Cosine |
 |---|---|---:|---:|---:|---:|
@@ -75,4 +75,4 @@ Use the standalone package benchmark on this page for comparable results. The ta
 
 ## 8. Previous validation results
 
-2/2 variants verified on both Aura (C1200) and Kalos (A1000) boards (`512x512x19` / `1024x512x19` INT8 output tensors with per-channel dequantization; C++ `SUCCESS`).
+2/2 variants verified on both NX-5000-D016-M and NX-3000-D008-M boards (`512x512x19` / `1024x512x19` INT8 output tensors with per-channel dequantization; C++ `SUCCESS`).

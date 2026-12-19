@@ -4,7 +4,7 @@
 
 本版 [统一测速结果](../README_cn.md) 与 [分包计时方法](../evaluator/README_cn.md) 使用同一测试流程。以下运行示例和历史测量仅作单独参考。精度数据沿用此前的评测结果，本轮仅测试性能。
 
-Aura（C1200）与 Kalos（A1000）量化模型包分别位于 `model/c1200/<variant>-c1200/` 与 `model/a1000/<variant>-a1000/`，随仓库分发。
+NX-5000-D016-M 与 NX-3000-D008-M 量化模型包分别位于 `model/c1200/<variant>-c1200/` 与 `model/a1000/<variant>-a1000/`，随仓库分发。
 
 ## 默认模型
 
